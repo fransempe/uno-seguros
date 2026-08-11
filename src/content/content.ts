@@ -13,7 +13,7 @@ export const siteConfig = {
   legalLinks: [
     { label: "Organismo de Control", href: "https://www.argentina.gob.ar/ssn" },
     { label: "Atención al asegurado", href: "tel:08006668400" },
-    { label: "Contacto", href: "mailto:info@unoseguros.com.ar" }
+    { label: "Contacto", href: "mailto:info@uno-seguros.com" }
   ]
 };
 
@@ -22,7 +22,7 @@ export const header = {
   navLinks: siteConfig.quickLinks,
   cta: {
     label: "Consultar",
-    href: "https://wa.me/542234644595"
+    href: "https://wa.me/542234379395"
   }
 };
 
@@ -32,7 +32,7 @@ export const hero = {
     "Broker de seguros con experiencia, asesoramiento y respuesta para cada etapa.",
   primaryCta: {
     label: "Consultar",
-    href: "https://wa.me/542234644595"
+    href: "https://wa.me/542234379395"
   },
   secondaryCta: {
     label: "Ver productos",
@@ -62,34 +62,19 @@ export const features = {
     "Coberturas para personas, familias, comercios y actividades productivas.",
   items: [
     {
-      icon: "H",
-      headline: "Hogar",
-      description: "Protección para tu casa y tus bienes."
+      icon: "P",
+      headline: "Patrimoniales",
+      description: "Auto, hogar, incendio y responsabilidad civil."
     },
     {
       icon: "A",
-      headline: "Art",
+      headline: "ART",
       description: "Coberturas para trabajadores y empresas."
     },
     {
-      icon: "C",
-      headline: "Comercio",
-      description: "Soluciones para locales, oficinas y actividades comerciales."
-    },
-    {
       icon: "V",
-      headline: "Vida",
+      headline: "Vida, Ahorro y Retiro",
       description: "Alternativas para cuidar a quienes más importan."
-    },
-    {
-      icon: "AU",
-      headline: "Automotores",
-      description: "Seguros para circular con respaldo."
-    },
-    {
-      icon: "AG",
-      headline: "Agro",
-      description: "Coberturas pensadas para el campo y la producción."
     }
   ]
 };
@@ -160,15 +145,15 @@ export const faq = {
   items: [
     {
       question: "¿Dónde están ubicados?",
-      answer: "Manuela Pedraza 1010, Piso 1, oficina 103, Mar del Plata, Provincia de Buenos Aires."
+      answer: "Av. Constitución 4940 – Piso 2 – Oficina A."
     },
     {
       question: "¿Cuál es el teléfono de contacto?",
-      answer: "+54 223 4644595."
+      answer: "+54 223 437-9395."
     },
     {
       question: "¿Cuál es el email?",
-      answer: "info@unoseguros.com.ar."
+      answer: "info@uno-seguros.com."
     },
     {
       question: "¿Cuál es el organismo de control?",
@@ -195,7 +180,8 @@ export const footer = {
   copyright: `© ${new Date().getFullYear()} UNO Broker de Seguros. Todos los derechos reservados.`,
   social: [
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/unobrokerseguros/" },
-    { name: "Email", icon: "email", url: "mailto:info@unoseguros.com.ar" },
+    { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/unobrokerseguros" },
+    { name: "Email", icon: "email", url: "mailto:info@uno-seguros.com" },
     { name: "SSN", icon: "link", url: "https://www.argentina.gob.ar/ssn" }
   ]
 };

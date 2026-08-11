@@ -1,13 +1,13 @@
 ---
 interface Props {
-	icon: "hogar" | "art" | "comercio" | "vida" | "automotores" | "agro";
+	icon: "patrimoniales" | "art" | "vida";
 }
 
 const { icon } = Astro.props;
 ---
 
 {
-	icon === "hogar" && (
+	icon === "patrimoniales" && (
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
 			<path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5" />
 			<path stroke-linecap="round" stroke-linejoin="round" d="M5 9.5V20h14V9.5" />
@@ -25,39 +25,9 @@ const { icon } = Astro.props;
 	)
 }
 {
-	icon === "comercio" && (
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
-			<path stroke-linecap="round" stroke-linejoin="round" d="M3 9l2-4h14l2 4" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M4 9v10h16V9" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M10 14h4" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v5" />
-		</svg>
-	)
-}
-{
 	icon === "vida" && (
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
 			<path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7-4.6-7-10.2a4.2 4.2 0 017-2.5 4.2 4.2 0 017 2.5c0 5.6-7 10.2-7 10.2z" />
-		</svg>
-	)
-}
-{
-	icon === "automotores" && (
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
-			<path stroke-linecap="round" stroke-linejoin="round" d="M5 16h14l-1.2-4.5a2 2 0 00-1.9-1.5H8.1a2 2 0 00-1.9 1.5L5 16z" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M7 16v2M17 16v2" />
-			<circle cx="8" cy="18" r="1.5" />
-			<circle cx="16" cy="18" r="1.5" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12" />
-		</svg>
-	)
-}
-{
-	icon === "agro" && (
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
-			<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M8 7c2-3 4-3 4 0s2 3 4 0" />
-			<path stroke-linecap="round" stroke-linejoin="round" d="M6 21h12" />
 		</svg>
 	)
 }

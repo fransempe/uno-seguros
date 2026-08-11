@@ -1,9 +1,11 @@
+import { seo } from "./seo";
+
 export const siteConfig = {
-  name: "UNO Broker de Seguros",
-  title: "UNO Broker de Seguros",
-  description:
-    "Broker de seguros en Mar del Plata. Asesoramiento, servicio y respuesta para hogares, comercios, automotores, agro, vida y ART.",
-  image: "/logo.svg",
+  name: seo.name,
+  title: seo.title,
+  description: seo.description,
+  image: seo.image,
+  siteUrl: seo.siteUrl,
   quickLinks: [
     { label: "Inicio", href: "#inicio" },
     { label: "Productos", href: "#productos" },
@@ -13,7 +15,7 @@ export const siteConfig = {
   legalLinks: [
     { label: "Organismo de Control", href: "https://www.argentina.gob.ar/ssn" },
     { label: "Atención al asegurado", href: "tel:08006668400" },
-    { label: "Contacto", href: "mailto:info@uno-seguros.com" }
+    { label: "Contacto", href: `mailto:${seo.email}` }
   ]
 };
 
@@ -22,7 +24,7 @@ export const header = {
   navLinks: siteConfig.quickLinks,
   cta: {
     label: "Consultar",
-    href: "https://wa.me/542234379395"
+    href: seo.whatsapp
   }
 };
 
@@ -32,7 +34,7 @@ export const hero = {
     "Broker de seguros con experiencia, asesoramiento y respuesta para cada etapa.",
   primaryCta: {
     label: "Consultar",
-    href: "https://wa.me/542234379395"
+    href: seo.whatsapp
   },
   secondaryCta: {
     label: "Ver productos",

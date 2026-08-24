@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import ProductIcon from "@/components/ProductIcon.astro";
 import StatsCounter from "@/components/StatsCounter.astro";
+import { seo } from "@/content/seo";
 
 const products = [
 	{
@@ -48,23 +49,51 @@ const products = [
 	}
 ] as const;
 
-const news = [
-	{
-		title: "Conducir en la ruta",
-		description: "¿Con qué papeles estoy obligado a conducir?",
-		image: "/news/conducir.jpg"
-	},
-	{
-		title: "Me chocaron el auto. ¿Qué hago?",
-		description: "¿Qué información debo pedir?",
-		image: "/news/me-chocaron.jpg"
-	},
-	{
-		title: "Seguro de Incendios",
-		description: "El seguro contra incendio protege tus bienes patrimoniales ante daños derivados de un incendio.",
-		image: "/news/incendio.jpg"
-	}
+const insurers = [
+	{ name: "Zurich", logo: "/insurers/zurich.svg" },
+	{ name: "San Cristóbal", logo: "/insurers/san-cristobal.png" },
+	{ name: "Mercantil Andina", logo: "/insurers/mercantil-andina.png" },
+	{ name: "Sancor Seguros", logo: "/insurers/sancor.png" },
+	{ name: "Universal Assistance", logo: "/insurers/universal-assistance.png" },
+	{ name: "Asociart ART", logo: "/insurers/asociart.svg" },
+	{ name: "Experta ART", logo: "/insurers/experta-art.svg" },
+	{ name: "Provincia ART", logo: "/insurers/provincia-art.png" },
+	{ name: "Andina ART", logo: "/insurers/andina-art.png" },
+	{ name: "Berkley ART", logo: "/insurers/berkley-art.png" },
+	{ name: "San Cristóbal Retiro", logo: "/insurers/san-cristobal-retiro.png" }
 ];
+
+const infoItems = [
+	{
+		id: "circular",
+		title: "Documentación para circular",
+		description: "Para conducir en la ruta es obligatorio contar con la siguiente información:",
+		groups: [
+			{
+				heading: "",
+				items: [
+					"Licencia Nacional de Conducir",
+					"Cédula verde o cédula azul",
+					"Comprobante de seguro en vigencia",
+					"Comprobante de pago del impuesto a la radicación del vehículo",
+					"RTO o VTV en las provincias que sea obligatoria",
+					"Patentes legibles, normalizadas y sin aditamentos"
+				]
+			}
+		]
+	},
+	{
+		id: "choque",
+		title: "Qué documentación pedir en caso de choque",
+		description: "Si sufrís un choque, pedile al tercero esta documentación y contactate de inmediato.",
+		groups: [
+			{
+				heading: "Del tercero",
+				items: ["Registro de conducir", "Cédula verde", "Tarjeta de seguros", "DNI"]
+			}
+		]
+	}
+] as const;
 
 ---
 
@@ -75,22 +104,23 @@ const news = [
 				<img src="/logo.svg" alt="UNO Broker de Seguros" class="h-16 w-auto shrink-0 sm:h-[4.75rem]" width="300" height="100" />
 			</a>
 
-			<nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
-				<a class="transition hover:text-[#2f68ad]" href="#productos">Productos</a>
-				<a class="transition hover:text-[#2f68ad]" href="#novedades">Novedades</a>
-				<a class="transition hover:text-[#2f68ad]" href="#contacto">Contacto</a>
+			<nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 text-sm font-semibold text-slate-600 lg:flex lg:gap-7">
+				<a class="whitespace-nowrap transition hover:text-[#2f68ad]" href="#productos">Productos</a>
+				<a class="whitespace-nowrap transition hover:text-[#2f68ad]" href="#quienes-somos">Quiénes somos</a>
+				<a class="whitespace-nowrap transition hover:text-[#2f68ad]" href="#informacion">Información</a>
+				<a class="whitespace-nowrap transition hover:text-[#2f68ad]" href="#contacto">Contacto</a>
 			</nav>
 
 			<div class="relative z-10 flex items-center gap-3">
 				<button
 					type="button"
 					data-productores-btn
-					class="hidden items-center gap-2 rounded-full border border-[#2f68ad] bg-white px-5 py-2.5 text-sm font-bold text-[#2f68ad] shadow-sm transition hover:bg-[#e5f2fb] md:inline-flex"
+					class="hidden items-center gap-2 rounded-full border border-[#2f68ad] bg-white px-4 py-2.5 text-sm font-bold text-[#2f68ad] shadow-sm transition hover:bg-[#e5f2fb] whitespace-nowrap lg:inline-flex"
 				>
-					Productores
+					¿Sos productor?
 				</button>
 				<a
-					href="https://wa.me/542234379395"
+					href={seo.whatsapp}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="hidden items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1ebe57] md:inline-flex"
@@ -105,7 +135,7 @@ const news = [
 				<button
 					id="mobile-menu-btn"
 					type="button"
-					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-[#2f68ad] hover:text-[#2f68ad] md:hidden"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-[#2f68ad] hover:text-[#2f68ad] lg:hidden"
 					aria-label="Abrir menú"
 					aria-controls="mobile-menu"
 					aria-expanded="false"
@@ -120,11 +150,12 @@ const news = [
 			</div>
 		</div>
 
-		<nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden" aria-hidden="true">
+		<nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white lg:hidden" aria-hidden="true">
 			<div class="mx-auto max-w-7xl space-y-1 px-5 py-4 sm:px-8">
-				<button data-productores-btn type="button" class="block w-full rounded-xl px-4 py-3 text-left text-base font-semibold text-[#2f68ad] transition hover:bg-slate-50">Productores</button>
+				<button data-productores-btn type="button" class="block w-full rounded-xl px-4 py-3 text-left text-base font-semibold text-[#2f68ad] transition hover:bg-slate-50">¿Sos productor?</button>
 				<a data-mobile-nav-link class="block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#2f68ad]" href="#productos">Productos</a>
-				<a data-mobile-nav-link class="block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#2f68ad]" href="#novedades">Novedades</a>
+				<a data-mobile-nav-link class="block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#2f68ad]" href="#quienes-somos">Quiénes somos</a>
+				<a data-mobile-nav-link class="block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#2f68ad]" href="#informacion">Información</a>
 				<a data-mobile-nav-link class="block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#2f68ad]" href="#contacto">Contacto</a>
 			</div>
 		</nav>
@@ -180,12 +211,10 @@ const news = [
 		<div class="mx-auto max-w-7xl px-5 sm:px-8">
 			<div class="mb-10">
 				<p class="text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Coberturas</p>
-				<div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-5">
-					<h2 class="shrink-0 text-4xl font-black tracking-tight text-slate-900">Productos</h2>
-					<p class="max-w-xl text-base font-light leading-relaxed text-slate-500 sm:text-lg">
-						Trabajamos para encontrar la cobertura adecuada para cada persona, familia, comercio o actividad.
-					</p>
-				</div>
+				<h2 class="mt-3 text-4xl font-black tracking-tight text-slate-900">Productos</h2>
+				<p class="mt-3 max-w-xl text-base font-light leading-relaxed text-slate-500 sm:text-lg">
+					Trabajamos para encontrar la cobertura adecuada para cada persona, familia, comercio o actividad.
+				</p>
 			</div>
 
 			<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -202,13 +231,43 @@ const news = [
 						<h3 class="text-xl font-black text-slate-900">{product.title}</h3>
 						<p class="mt-3 leading-relaxed text-slate-600">{product.description}</p>
 						<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#2f68ad]">
-							Ver compañías
+							Ver más
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
 							</svg>
 						</span>
 					</button>
 				))}
+			</div>
+
+			<div class="mt-14">
+				<p class="text-center text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Compañías</p>
+				<h3 class="mt-3 text-center text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Trabajamos con aseguradoras de primera línea</h3>
+				<div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+					{insurers.map((insurer) => (
+						<div class="flex h-24 items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+							<img src={insurer.logo} alt={insurer.name} class="max-h-full max-w-full object-contain" loading="lazy" />
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="quienes-somos" class="bg-white py-16 sm:py-20">
+		<div class="mx-auto max-w-7xl px-5 sm:px-8">
+			<p class="text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Nuestra historia</p>
+			<h2 class="mt-3 max-w-3xl text-4xl font-black tracking-tight text-slate-900">Quiénes somos</h2>
+			<div class="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-600">
+				<p>
+					Estamos en la industria de seguros y en el mercado financiero desde el año 2004, habiendo transitado el camino corporativo durante los primeros 7 años en compañías de primera línea tales como Zurich, Allianz, Mapfre y New York Life. En el año 2011 comenzamos un proyecto como profesionales independientes en la industria, entendiendo las principales necesidades de atención que tenían los asegurados al momento de contratar un seguro y luego el post venta.
+				</p>
+				<p>
+					Lo que nosotros veíamos era la falta de contención y de servicio que tenían los asegurados cuando ocurría un siniestro y que hoy por hoy lo seguimos notando sensiblemente.
+				</p>
+				<p>
+					Nuestros esfuerzos se abocaron principalmente a poder posicionarnos y ganarnos ese lugar con nuestros asegurados, donde lo que priorizamos es el nivel de servicio, respuesta y asesoramiento a nuestros asegurados.
+				</p>
 			</div>
 		</div>
 	</section>
@@ -249,7 +308,7 @@ const news = [
 			<div class="shrink-0 border-t border-slate-100 bg-white p-4 sm:p-6">
 				<a
 					id="product-modal-whatsapp"
-					href="https://wa.me/542234379395"
+					href={seo.whatsapp}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1ebe57] sm:w-auto"
@@ -362,33 +421,179 @@ const news = [
 		document.addEventListener("astro:page-load", initProductModal);
 	</script>
 
-	<section id="novedades" class="bg-white py-16 sm:py-20">
+	<section id="informacion" class="bg-slate-50 py-16 sm:py-20">
 		<div class="mx-auto max-w-7xl px-5 sm:px-8">
 			<div class="mb-10 text-center">
-				<p class="text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Actualidad</p>
-				<h2 class="mt-3 text-4xl font-black tracking-tight text-slate-900">Novedades</h2>
+				<p class="text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Útil para asegurados</p>
+				<h2 class="mt-3 text-4xl font-black tracking-tight text-slate-900">Información</h2>
 			</div>
 
-			<div class="grid gap-6 md:grid-cols-3">
-				{news.map((item) => (
-					<a href="https://wa.me/542234379395" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:border-[#2f68ad] hover:shadow-lg">
-						<div class="flex aspect-[3/2] items-center justify-center overflow-hidden bg-[#f4f9fc] p-4 sm:p-5">
-							<img
-								src={item.image}
-								alt={item.title}
-								class="h-full w-full object-contain object-center transition duration-300 group-hover:scale-[1.02]"
-								loading="lazy"
-							/>
+			<div class="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+				{infoItems.map((item) => (
+					<button
+						type="button"
+						data-info-open={item.id}
+						aria-haspopup="dialog"
+						class="group rounded-3xl border border-slate-200 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#2f68ad] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f68ad] focus-visible:ring-offset-2"
+					>
+						<div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e5f2fb] text-[#2f68ad] transition group-hover:bg-[#2f68ad] group-hover:text-white">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-6 w-6" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+								<path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h8M8 9h2" />
+							</svg>
 						</div>
-						<div class="flex flex-1 flex-col p-6">
-							<h3 class="text-xl font-black text-slate-900 group-hover:text-[#2f68ad]">{item.title}</h3>
-							<p class="mt-3 leading-relaxed text-slate-600">{item.description}</p>
-						</div>
-					</a>
+						<h3 class="text-xl font-black text-slate-900 group-hover:text-[#2f68ad]">{item.title}</h3>
+						<p class="mt-3 leading-relaxed text-slate-600">{item.description}</p>
+						<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#2f68ad]">
+							Ver detalle
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+							</svg>
+						</span>
+					</button>
 				))}
 			</div>
 		</div>
 	</section>
+
+	<div
+		id="info-modal"
+		class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="info-modal-title"
+		aria-hidden="true"
+		data-whatsapp={seo.whatsapp}
+	>
+		<div class="relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl">
+			<button
+				id="info-modal-close"
+				type="button"
+				class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#2f68ad] hover:text-[#2f68ad]"
+				aria-label="Cerrar"
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+				</svg>
+			</button>
+
+			<div class="min-h-0 flex-1 overflow-y-auto p-6 sm:p-8">
+				<p class="text-sm font-bold uppercase tracking-[0.25em] text-[#2f68ad]">Información</p>
+				<h3 id="info-modal-title" class="mt-2 pr-12 text-3xl font-black tracking-tight text-slate-900"></h3>
+				<p id="info-modal-description" class="mt-3 text-slate-600"></p>
+				<div id="info-modal-body" class="mt-6"></div>
+			</div>
+		</div>
+	</div>
+
+	<script id="info-data" type="application/json" set:html={JSON.stringify(infoItems)} />
+
+	<script>
+		type InfoGroup = { heading: string; items: string[] };
+		type InfoItem = {
+			id: string;
+			title: string;
+			description: string;
+			groups?: InfoGroup[];
+		};
+
+		const initInfoModal = () => {
+			const dataEl = document.getElementById("info-data");
+			const modal = document.getElementById("info-modal");
+			const titleEl = document.getElementById("info-modal-title");
+			const descriptionEl = document.getElementById("info-modal-description");
+			const bodyEl = document.getElementById("info-modal-body");
+			const closeBtn = document.getElementById("info-modal-close");
+			const openButtons = document.querySelectorAll("[data-info-open]");
+
+			if (!dataEl?.textContent || !modal || !titleEl || !descriptionEl || !bodyEl || !closeBtn) {
+				return;
+			}
+
+			const items = JSON.parse(dataEl.textContent) as InfoItem[];
+
+			const closeModal = () => {
+				modal.classList.add("hidden");
+				modal.classList.remove("flex");
+				modal.setAttribute("aria-hidden", "true");
+				document.body.classList.remove("overflow-hidden");
+			};
+
+			const openModal = (infoId: string) => {
+				const item = items.find((entry) => entry.id === infoId);
+				if (!item) return;
+
+				titleEl.textContent = item.title;
+				descriptionEl.textContent = item.description;
+
+				if (item.groups?.length) {
+					bodyEl.innerHTML = item.groups
+						.map(
+							(group) => `
+								${group.heading ? `<p class="text-sm font-bold uppercase tracking-[0.2em] text-[#2f68ad]">${group.heading}</p>` : ""}
+								<ul class="${group.heading ? "mt-4" : ""} space-y-3">
+									${group.items
+										.map(
+											(doc) => `
+												<li class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800">
+													<span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2f68ad] text-white" aria-hidden="true">
+														<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-3.5 w-3.5">
+															<path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7" />
+														</svg>
+													</span>
+													<span class="font-semibold">${doc}</span>
+												</li>
+											`
+										)
+										.join("")}
+								</ul>
+							`
+						)
+						.join("");
+				} else {
+					const whatsappHref = modal.getAttribute("data-whatsapp") ?? "";
+					bodyEl.innerHTML = `
+						<a
+							href="${whatsappHref}"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1ebe57]"
+						>
+							Consultar por WhatsApp
+						</a>
+					`;
+				}
+
+				modal.classList.remove("hidden");
+				modal.classList.add("flex");
+				modal.setAttribute("aria-hidden", "false");
+				document.body.classList.add("overflow-hidden");
+				closeBtn.focus();
+			};
+
+			openButtons.forEach((button) => {
+				button.addEventListener("click", () => {
+					const infoId = button.getAttribute("data-info-open");
+					if (infoId) openModal(infoId);
+				});
+			});
+
+			closeBtn.addEventListener("click", closeModal);
+
+			modal.addEventListener("click", (event) => {
+				if (event.target === modal) closeModal();
+			});
+
+			document.addEventListener("keydown", (event) => {
+				if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+					closeModal();
+				}
+			});
+		};
+
+		initInfoModal();
+		document.addEventListener("astro:page-load", initInfoModal);
+	</script>
 
 	<section id="contacto" class="bg-white py-16 sm:py-20">
 		<div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -406,7 +611,7 @@ const news = [
 						</span>
 						<span>Av. Constitución 4940 – Piso 2 – Oficina A</span>
 					</a>
-					<a class="flex items-center gap-3 font-semibold transition hover:text-[#25D366]" href="https://wa.me/542234379395" target="_blank" rel="noopener noreferrer">
+					<a class="flex items-center gap-3 font-semibold transition hover:text-[#25D366]" href={seo.whatsapp} target="_blank" rel="noopener noreferrer">
 						<span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]" aria-hidden="true">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
 								<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -442,7 +647,7 @@ const news = [
 				</div>
 
 				<div class="mt-6 flex flex-wrap gap-3">
-					<a href="https://wa.me/542234379395" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:bg-[#1ebe57]">
+					<a href={seo.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:bg-[#1ebe57]">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
 							<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
 						</svg>
@@ -487,7 +692,7 @@ const news = [
 					Te respondemos a la brevedad para cotizaciones, consultas o asesoramiento sobre tu cobertura.
 				</p>
 				<a
-					href="https://wa.me/542234379395?text=Hola%2C%20quiero%20consultar%20sobre%20una%20cobertura."
+					href={seo.whatsapp}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 font-bold text-white shadow-sm transition hover:bg-[#1ebe57]"
@@ -503,7 +708,7 @@ const news = [
 	</section>
 
 	<a
-		href="https://wa.me/542234379395"
+		href={seo.whatsapp}
 		target="_blank"
 		rel="noopener noreferrer"
 		class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:bg-[#1ebe57] md:hidden"
@@ -518,7 +723,7 @@ const news = [
 		<div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm text-slate-300 sm:px-8 md:flex-row md:items-center md:justify-between">
 			<p>© {new Date().getFullYear()} UNO Broker de Seguros. Todos los derechos reservados.</p>
 			<div class="flex flex-wrap items-center gap-3">
-				<a href="https://wa.me/542234379395" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1ebe57]">
+				<a href={seo.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1ebe57]">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
 						<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
 					</svg>

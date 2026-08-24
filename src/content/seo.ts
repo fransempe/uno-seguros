@@ -18,7 +18,10 @@ export const seo = {
   phone: "+542234379395",
   phoneDisplay: "+54 223 437-9395",
   email: "info@uno-seguros.com",
-  whatsapp: "https://wa.me/542234379395",
+  whatsappMessage: "Hola, me gustaría contactar con UNO – Broker de Seguros",
+  whatsapp:
+    "https://wa.me/542234379395?text=" +
+    encodeURIComponent("Hola, me gustaría contactar con UNO – Broker de Seguros"),
   address: {
     street: "Av. Constitución 4940, Piso 2, Oficina A",
     locality: "Mar del Plata",

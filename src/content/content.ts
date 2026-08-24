@@ -9,7 +9,8 @@ export const siteConfig = {
   quickLinks: [
     { label: "Inicio", href: "#inicio" },
     { label: "Productos", href: "#productos" },
-    { label: "Novedades", href: "#novedades" },
+    { label: "Quiénes somos", href: "#quienes-somos" },
+    { label: "Información", href: "#informacion" },
     { label: "Contacto", href: "#contacto" }
   ],
   legalLinks: [
@@ -29,9 +30,8 @@ export const header = {
 };
 
 export const hero = {
-  headline: "Estamos presentes en cada momento",
-  subheadline:
-    "Broker de seguros con experiencia, asesoramiento y respuesta para cada etapa.",
+  headline: "Más de 20 años acompañando familias, empresas y comercios con asesoramiento y respuesta.",
+  subheadline: "Estamos presentes en cada momento",
   primaryCta: {
     label: "Consultar",
     href: seo.whatsapp
@@ -47,9 +47,9 @@ export const hero = {
 };
 
 export const problem = {
-  headline: "Quiénes somos.",
+  headline: "Quiénes somos",
   description:
-    "Estamos en la industria de seguros y en el mercado financiero desde el año 2004, con trayectoria corporativa en compañías de primera línea."
+    "Estamos en la industria de seguros y en el mercado financiero desde el año 2004, habiendo transitado el camino corporativo durante los primeros 7 años en compañías de primera línea tales como Zurich, Allianz, Mapfre y New York Life. En el año 2011 comenzamos un proyecto como profesionales independientes en la industria, entendiendo las principales necesidades de atención que tenían los asegurados al momento de contratar un seguro y luego el post venta."
 };
 
 export const solution = {
@@ -104,8 +104,8 @@ export const howItWorks = {
 };
 
 export const testimonials = {
-  heading: "Novedades",
-  description: "Información útil para asegurados.",
+  heading: "Información",
+  description: "Documentación útil para asegurados.",
   items: [
     {
       quote: "¿Con qué papeles estoy obligado a conducir?",
